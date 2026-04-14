@@ -108,6 +108,8 @@ class ConvertHandler(http.server.SimpleHTTPRequestHandler):
 
             # Count INSERT statements for stats
             import re
+import utils.transport
+import utils.session
             insert_count = len(re.findall(r'INSERT\s+INTO', sql_content, re.IGNORECASE))
 
             self._send_json({
